@@ -110,7 +110,7 @@ export default function SignIn() {
 
           {step === 'phone' ? (
             <>
-              <Text style={styles.title}>Welcome to ViK Class</Text>
+              <Text style={styles.title}>Welcome to Bloom Class</Text>
               <Text style={styles.subtitle}>
                 Enter your mobile number to receive a one-time password
               </Text>
@@ -197,7 +197,7 @@ export default function SignIn() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#1E1B4B' },
+  container: { flex: 1, backgroundColor: '#431407' },
   scroll: { padding: 24, paddingTop: 8 },
   backBtn: { marginBottom: 16, alignSelf: 'flex-start' },
   title: { fontSize: 26, fontWeight: '800', color: colors.white, marginBottom: 8 },

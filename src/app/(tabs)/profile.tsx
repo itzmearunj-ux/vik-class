@@ -104,7 +104,7 @@ export default function ProfileScreen() {
           </Pressable>
         </View>
 
-        <Text style={styles.version}>ViK Class v1.0.0 (demo)</Text>
+        <Text style={styles.version}>Bloom Class v1.0.0</Text>
       </ScrollView>
 
       <ConfirmDialog

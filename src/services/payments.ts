@@ -51,10 +51,10 @@ export async function payForCourse(courseId: string, amountInr: number, title: s
       order_id: order.orderId,
       amount: order.amount,
       currency: order.currency,
-      name: 'ViK Class',
+      name: 'Bloom Class',
       description: title,
       prefill: {},
-      theme: { color: '#4F46E5' },
+      theme: { color: '#EA580C' },
       handler: async (resp: RazorpaySuccessResponse) => {
         try {
           await api.verifyPayment(

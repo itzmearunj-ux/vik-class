@@ -139,7 +139,7 @@ export default function CourseDetail() {
             </View>
             <View>
               <Text style={styles.teacherName}>{course.teacher}</Text>
-              <Text style={styles.teacherRole}>Star Educator · ViK Class</Text>
+              <Text style={styles.teacherRole}>Star Educator · Bloom Class</Text>
             </View>
           </View>
         </View>

@@ -10,7 +10,7 @@ import { liveSessionsFor } from '../../data/courses';
 import { colors } from '../../theme';
 
 function roomUrl(sessionId: string) {
-  return `https://meet.jit.si/vikclass-${sessionId}`;
+  return `https://meet.jit.si/bloomclass-${sessionId}`;
 }
 
 export default function LiveClass() {

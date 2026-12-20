@@ -41,7 +41,7 @@ export async function sendFirebaseOtp(phoneDigits: string, name = ''): Promise<v
   const authInstance = ensureInit();
 
   // Invisible reCAPTCHA verifier bound to a container div
-  const containerId = 'vik-recaptcha-container';
+  const containerId = 'bloom-recaptcha-container';
   let container = document.getElementById(containerId);
   if (!container) {
     container = document.createElement('div');

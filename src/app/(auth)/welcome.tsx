@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AuthBackdrop from '../../components/AuthBackdrop';
 import { colors } from '../../theme';
@@ -9,7 +9,7 @@ import { colors } from '../../theme';
 const FEATURES = [
   { icon: 'videocam' as const, text: 'FREE trial live class everyday' },
   { icon: 'star' as const, text: 'Learn from star teachers' },
-  { icon: 'school' as const, text: 'Courses for Class 1 to 11' },
+  { icon: 'school' as const, text: 'Live courses for Class 9 to 12' },
   { icon: 'trophy' as const, text: 'Weekly tests & report cards' },
 ];
 
@@ -20,10 +20,11 @@ export default function Welcome() {
 
       <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
         <View style={styles.hero}>
+          <Image source={require('../../assets/bloom-books.gif')} style={styles.heroGif} resizeMode="contain" />
           <View style={styles.logoWrap}>
             <Ionicons name="school" size={44} color={colors.white} />
           </View>
-          <Text style={styles.brand}>ViK Class</Text>
+          <Text style={styles.brand}>Bloom Class</Text>
           <Text style={styles.tagline}>Learn Live. Learn Better.</Text>
           <View style={styles.trialPill}>
             <View style={styles.trialDot} />
@@ -58,9 +59,10 @@ export default function Welcome() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#1E1B4B' },
+  container: { flex: 1, backgroundColor: '#431407' },
   safe: { flex: 1, paddingHorizontal: 24 },
   hero: { alignItems: 'center', marginTop: 56, marginBottom: 28 },
+  heroGif: { width: 120, height: 100, marginBottom: 8 },
   logoWrap: {
     width: 96,
     height: 96,

@@ -1,4 +1,4 @@
-// ViK Class demo backend — zero dependencies (Node 18+).
+// Bloom Class demo backend — zero dependencies (Node 18+).
 // Real Razorpay activates when RAZORPAY_KEY_ID + RAZORPAY_KEY_SECRET are set
 // in server/.env or the environment. Otherwise orders/payments are simulated.
 
@@ -71,7 +71,7 @@ function sanitizeCourse(input) {
   out.students = Number(out.students) || 0;
   out.rating = Number(out.rating) || 4.5;
   out.title = String(out.title || 'Untitled course');
-  out.teacher = String(out.teacher || 'ViK Educator');
+  out.teacher = String(out.teacher || 'Bloom Educator');
   out.description = String(out.description || '');
   out.mode = String(out.mode || 'Live Interactive');
   out.startDate = String(out.startDate || '');
@@ -482,7 +482,7 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === '/api/video/token' && req.method === 'POST') {
     const { sessionId } = await readBody(req);
     const token = crypto.randomBytes(16).toString('hex');
-    return json(res, 200, { ok: true, token, room: `vik-${sessionId}`, provider: 'mock' });
+    return json(res, 200, { ok: true, token, room: `bloom-${sessionId}`, provider: 'mock' });
   }
 
   // ---- Admin: login ----
@@ -542,5 +542,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`ViK API on http://localhost:${PORT} (razorpay: ${USE_REAL_RAZORPAY ? 'LIVE' : 'mock'})`);
+  console.log(`Bloom API on http://localhost:${PORT} (razorpay: ${USE_REAL_RAZORPAY ? 'LIVE' : 'mock'})`);
 });

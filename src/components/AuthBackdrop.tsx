@@ -8,7 +8,7 @@ export default function AuthBackdrop() {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <LinearGradient
-        colors={['#1E1B4B', '#4338CA', '#6D28D9', '#4F46E5']}
+        colors={['#431407', '#9A3412', '#C2410C', '#EA580C']}
         locations={[0, 0.35, 0.7, 1]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   },
   glow1: { width: 320, height: 320, top: -80, right: -100 },
   glow2: { width: 240, height: 240, top: 180, left: -120, backgroundColor: 'rgba(251,191,36,0.08)' },
-  glow3: { width: 200, height: 200, bottom: 120, right: -60, backgroundColor: 'rgba(236,72,153,0.08)' },
+  glow3: { width: 200, height: 200, bottom: 120, right: -60, backgroundColor: 'rgba(254,215,170,0.10)' },
   grid: {
     position: 'absolute',
     top: 0,

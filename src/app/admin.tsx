@@ -55,7 +55,7 @@ export default function AdminScreen() {
             <View style={styles.loginIcon}>
               <Ionicons name="shield-checkmark" size={30} color={colors.primary} />
             </View>
-            <Text style={styles.loginTitle}>ViK Class Admin</Text>
+            <Text style={styles.loginTitle}>Bloom Class Admin</Text>
             <Text style={styles.loginSub}>Sign in to manage classes and courses</Text>
 
             <Text style={styles.label}>Username</Text>
@@ -185,7 +185,7 @@ function AdminDashboard({
         originalPrice: originalPrice ? parseFloat(originalPrice) : undefined,
         badge: badge === 'None' ? undefined : (badge as 'Free' | 'Hot'),
         mode,
-        teacher: teacher.trim() || 'ViK Educator',
+        teacher: teacher.trim() || 'Bloom Educator',
         description: description.trim() || 'Live classes by expert educators.',
         curriculum: curriculum.split('\n').map((s) => s.trim()).filter(Boolean),
         subjects: subjects as Subject[],
@@ -198,7 +198,7 @@ function AdminDashboard({
               id: `s-${editingId || `custom-${Date.now()}`}`,
               time: liveTime.trim(),
               topic: liveTopic.trim(),
-              teacher: teacher.trim() || 'ViK Educator',
+              teacher: teacher.trim() || 'Bloom Educator',
             }
           : undefined,
       };

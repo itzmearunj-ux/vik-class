@@ -30,11 +30,11 @@ interface AppState {
 
 const Ctx = createContext<AppState | null>(null);
 
-const USER_KEY = 'vik_user';
-const TOKEN_KEY = 'vik_token';
-const ENROLLED_KEY = 'vik_enrolled';
-const CLASS_KEY = 'vik_class';
-const ADMIN_KEY = 'vik_admin_token';
+const USER_KEY = 'bloom_user';
+const TOKEN_KEY = 'bloom_token';
+const ENROLLED_KEY = 'bloom_enrolled';
+const CLASS_KEY = 'bloom_class';
+const ADMIN_KEY = 'bloom_admin_token';
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);

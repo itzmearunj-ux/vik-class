@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViK Class — Executive Presentation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #1a120b;
+    color: #1f2937;
+    overflow: hidden;
+  }
+  .deck { width: 100vw; height: 100vh; position: relative; }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 60%, #fff 100%);
+  }
+  .slide.active { display: flex; }
+  .slide.dark {
+    background: linear-gradient(135deg, #431407 0%, #7c2d12 55%, #c2410c 100%);
+    color: #fff;
+  }
+  .slide.dark h1, .slide.dark h2, .slide.dark h3, .slide.dark li, .slide.dark p, .slide.dark td { color: #fff; }
+  .slide.dark .sub { color: #fed7aa; }
+  .kicker {
+    font-size: 14px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: #ea580c; margin-bottom: 14px;
+  }
+  .slide.dark .kicker { color: #fdba74; }
+  h1 { font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 18px; }
+  h2 { font-size: 40px; font-weight: 800; margin-bottom: 28px; }
+  h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #c2410c; }
+  .slide.dark h3 { color: #fdba74; }
+  p, li { font-size: 19px; line-height: 1.55; }
+  .sub { font-size: 20px; color: #6b7280; margin-top: 14px; max-width: 70ch; }
+  ul { list-style: none; }
+  ul li { padding-left: 26px; position: relative; margin-bottom: 12px; }
+  ul li::before {
+    content: ''; position: absolute; left: 0; top: 9px;
+    width: 9px; height: 9px; border-radius: 50%; background: #ea580c;
+  }
+  .slide.dark ul li::before { background: #fdba74; }
+  .grid { display: grid; gap: 22px; }
+  .grid.cols2 { grid-template-columns: 1fr 1fr; }
+  .grid.cols3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols4 { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    background: #fff; border: 1px solid #fed7aa; border-radius: 14px;
+    padding: 20px 22px; box-shadow: 0 4px 14px rgba(194,65,12,.08);
+  }
+  .slide.dark .card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
+  .card .num { font-size: 34px; font-weight: 800; color: #ea580c; }
+  .slide.dark .card .num { color: #fdba74; }
+  .card h4 { font-size: 16px; font-weight: 700; margin: 6px 0 4px; }
+  .card p { font-size: 14px; color: #6b7280; line-height: 1.45; }
+  .slide.dark .card p { color: #e7e5e4; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th { text-align: left; padding: 10px 14px; background: #ea580c; color: #fff; font-size: 14px; text-transform: uppercase; letter-spacing: .5px; }
+  td { padding: 10px 14px; border-bottom: 1px solid #fed7aa; vertical-align: top; }
+  tr:nth-child(even) td { background: #fff7ed; }
+  .slide.dark table th { background: rgba(255,255,255,.15); }
+  .slide.dark td { border-color: rgba(255,255,255,.15); color: #fff; }
+  .slide.dark tr:nth-child(even) td { background: rgba(255,255,255,.05); }
+  .arch {
+    display: flex; flex-direction: column; gap: 10px; align-items: center;
+    font-size: 15px;
+  }
+  .arch .layer {
+    background: #fff; border: 2px solid #ea580c; border-radius: 12px;
+    padding: 12px 26px; text-align: center; min-width: 420px; font-weight: 600;
+  }
+  .arch .layer small { display: block; font-weight: 400; color: #6b7280; font-size: 13px; }
+  .arch .arrow { color: #ea580c; font-size: 20px; font-weight: 800; }
+  .arch .ext { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .arch .ext span {
+    background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600;
+  }
+  .nav {
+    position: fixed; bottom: 18px; right: 26px; display: flex; gap: 10px; align-items: center;
+    font-size: 13px; color: #9ca3af; z-index: 10;
+  }
+  .nav button {
+    background: #ea580c; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .nav button:hover { background: #c2410c; }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 4px; background: #ea580c;
+    transition: width .3s; z-index: 10;
+  }
+  .tag { display: inline-block; background: #ffedd5; color: #c2410c; border-radius: 20px; padding: 4px 14px; font-size: 13px; font-weight: 700; margin: 3px 4px 3px 0; }
+  .slide.dark .tag { background: rgba(255,255,255,.15); color: #fed7aa; }
+  .footer-note { position: absolute; bottom: 4vh; left: 8vw; font-size: 12px; color: #9ca3af; }
+  .slide.dark .footer-note { color: #d6d3d1; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1. TITLE -->
+  <section class="slide dark active">
+    <div class="kicker">Executive Presentation · Confidential</div>
+    <h1>ViK Class</h1>
+    <p class="sub" style="color:#fed7aa; font-size:24px;">Live interactive education for Classes 9–12<br>Architecture · Estimation · Pricing · Time to Market</p>
+    <div style="margin-top:40px;">
+      <span class="tag">Ed-Tech Platform</span>
+      <span class="tag">Live Classes</span>
+      <span class="tag">Mobile + Web</span>
+      <span class="tag">India-first</span>
+    </div>
+    <div class="footer-note">Prepared for stakeholder review · December 2025</div>
+  </section>
+
+  <!-- 2. EXECUTIVE SUMMARY -->
+  <section class="slide">
+    <div class="kicker">01 · Executive Summary</div>
+    <h2>The opportunity</h2>
+    <div class="grid cols3">
+      <div class="card"><div class="num">₹58K Cr</div><p>K-12 online education market in India, growing ~25% CAGR</p></div>
+      <div class="card"><div class="num">Live-first</div><p>Interactive live classes outperform recorded content for engagement & outcomes</p></div>
+      <div class="card"><div class="num">9–12 focus</div><p>Board-exam-critical classes with highest willingness to pay</p></div>
+    </div>
+    <p style="margin-top:34px; max-width:75ch;">
+      <b>ViK Class</b> is a live-class ed-tech platform: students pick their class, enroll in subject courses,
+      attend real-time video classes, take in-class quizzes, and manage everything from one app.
+      A working MVP is <b>already built and deployed</b> — this deck covers scale-up planning.
+    </p>
+  </section>
+
+  <!-- 3. PRODUCT -->
+  <section class="slide">
+    <div class="kicker">02 · Product Overview</div>
+    <h2>What students get</h2>
+    <div class="grid cols2">
+      <div class="card">
+        <h4>📚 Course Catalog</h4>
+        <p>Class-wise browsing (9–12), subject courses, syllabus breakdown, pricing, ratings</p>
+      </div>
+      <div class="card">
+        <h4>🎥 Live Classrooms</h4>
+        <p>Real-time video with chat, screen share, hand raise — Jitsi-powered, zero license cost</p>
+      </div>
+      <div class="card">
+        <h4>🎮 In-class Quizzes</h4>
+        <p>Timed MCQ games aligned to syllabus chapters — gamified engagement during live sessions</p>
+      </div>
+      <div class="card">
+        <h4>💳 Payments</h4>
+        <p>Razorpay checkout — UPI, cards, netbanking, wallets. Server-verified, production-grade</p>
+      </div>
+      <div class="card">
+        <h4>🔐 OTP Login</h4>
+        <p>Phone verification via Firebase Auth (no DLT dependency) + MSG91 fallback</p>
+      </div>
+      <div class="card">
+        <h4>🛠 Admin Panel</h4>
+        <p>Non-technical staff can add/edit courses, pricing, schedules — no deploys needed</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:26px;">Platforms: Android/iOS app (Expo) + responsive web app — one codebase.</p>
+  </section>
+
+  <!-- 4. ARCHITECTURE -->
+  <section class="slide">
+    <div class="kicker">03 · High-Level Architecture</div>
+    <h2>System architecture</h2>
+    <div class="arch">
+      <div class="layer">📱 Mobile App (Expo / React Native) & 🖥 Web App (React Native Web)<small>Single codebase · Expo Router</small></div>
+      <div class="arrow">▼</div>
+      <div class="layer">🌐 CDN / Edge — Cloudflare Tunnel (dev) → Cloudflare Pages / Named Tunnel (prod)<small>Static web hosting + API reverse proxy</small></div>
+      <div class="arrow">▼</div>
+      <div class="layer">⚙️ Node.js API Server (zero-dependency)<small>Auth · Orders · Payments · Enrollments · Course CRUD · Video tokens</small></div>
+      <div class="arrow">▼</div>
+      <div class="layer">🗄 Data Store — JSON file (MVP) → PostgreSQL + Redis (scale)<small>Users · Sessions · Orders · Enrollments · Courses</small></div>
+      <div style="margin-top:14px;" class="ext">
+        <span>🔥 Firebase Auth — phone OTP</span>
+        <span>📡 MSG91 — SMS OTP fallback</span>
+        <span>💳 Razorpay — payments</span>
+        <span>📹 Jitsi Meet — live video</span>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:16px;">Design notes: stateless API, token-based auth (revocable), all secrets server-side only, horizontally scalable — swap JSON store for Postgres without client changes.</p>
+  </section>
+
+  <!-- 5. TECH STACK -->
+  <section class="slide">
+    <div class="kicker">04 · Technology Stack</div>
+    <h2>Technology stack</h2>
+    <table>
+      <tr><th>Layer</th><th>Technology</th><th>Why</th></tr>
+      <tr><td>Mobile / Web app</td><td>Expo SDK 58 · React Native 0.88 · React 19 · Expo Router</td><td>One codebase → Android, iOS & web; fast iteration</td></tr>
+      <tr><td>Backend API</td><td>Node.js (zero-dependency) → Express/NestJS at scale</td><td>Minimal ops now; easy migration path</td></tr>
+      <tr><td>Database</td><td>JSON file (MVP) → PostgreSQL + Redis</td><td>Start free; scale when needed</td></tr>
+      <tr><td>Auth</td><td>Firebase Phone Auth + custom session tokens</td><td>No DLT dependency; revocable sessions</td></tr>
+      <tr><td>SMS OTP</td><td>MSG91 (fallback path)</td><td>Cheap Indian SMS once DLT approved</td></tr>
+      <tr><td>Payments</td><td>Razorpay</td><td>India standard — UPI/cards/netbanking</td></tr>
+      <tr><td>Live video</td><td>Jitsi Meet (self-hostable) / 100ms at scale</td><td>Free now; migrate for large classes</td></tr>
+      <tr><td>Hosting</td><td>Cloudflare Tunnel → Cloudflare Pages + VPS/Fly.io</td><td>Global CDN, DDoS protection, low cost</td></tr>
+      <tr><td>CI/CD & Repo</td><td>GitHub · EAS Build (mobile binaries)</td><td>OTA updates, managed signing</td></tr>
+    </table>
+  </section>
+
+  <!-- 6. EFFORT ESTIMATION -->
+  <section class="slide">
+    <div class="kicker">05 · Effort Estimation</div>
+    <h2>Build effort — MVP → Production</h2>
+    <table>
+      <tr><th>Phase</th><th>Scope</th><th>Team</th><th>Effort</th></tr>
+      <tr><td><b>✅ Phase 0 — MVP (DONE)</b></td><td>Auth, catalog, enroll, payments, live class, quiz, admin, web+mobile</td><td>1 full-stack dev</td><td><b>~4 weeks</b> (completed)</td></tr>
+      <tr><td>Phase 1 — Pilot hardening</td><td>Postgres migration, real course content, teacher tools, analytics</td><td>2 devs + 1 designer</td><td>6–8 weeks</td></tr>
+      <tr><td>Phase 2 — Production launch</td><td>App store release, payment go-live (KYC), scaling, monitoring</td><td>2 devs + 1 devops + QA</td><td>4–6 weeks</td></tr>
+      <tr><td>Phase 3 — Growth features</td><td>Recorded classes, doubt forum, parent app, referrals, AI recommendations</td><td>3–4 devs</td><td>Ongoing / quarterly</td></tr>
+    </table>
+    <div class="grid cols3" style="margin-top:26px;">
+      <div class="card"><div class="num">~14 wks</div><p>to paid public launch (Phases 1+2)</p></div>
+      <div class="card"><div class="num">2–3</div><p>core engineers for pilot stage</p></div>
+      <div class="card"><div class="num">~40%</div><p>effort already delivered in MVP</p></div>
+    </div>
+  </section>
+
+  <!-- 7. PRICING -->
+  <section class="slide">
+    <div class="kicker">06 · Pricing Strategy — Moderate</div>
+    <h2>Moderate, conversion-friendly pricing</h2>
+    <div class="grid cols3">
+      <div class="card" style="border-top: 4px solid #fdba74;">
+        <h4>Free Trial</h4>
+        <div class="num" style="font-size:28px;">₹0</div>
+        <p>1 live class + 1 quiz per subject — lead generation funnel</p>
+      </div>
+      <div class="card" style="border-top: 4px solid #ea580c;">
+        <h4>Term Course ⭐</h4>
+        <div class="num" style="font-size:28px;">₹499–999</div>
+        <p>Per subject per term — full syllabus, live classes, quizzes, doubt support. Under cuts major competitors (₹2–5K)</p>
+      </div>
+      <div class="card" style="border-top: 4px solid #c2410c;">
+        <h4>Annual Bundle</h4>
+        <div class="num" style="font-size:28px;">₹2,999–3,999</div>
+        <p>All subjects · full year · recorded access · priority doubt batches (~40% off vs term pricing)</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:26px;">
+      Unit economics: Razorpay ~2% + Firebase SMS ~₹1/OTP + infra ~₹0.5/user/mo →
+      <b>~85%+ gross margin</b> at these price points. Scholarships/free seats for merit & rural outreach (1–2% of intake).
+    </p>
+  </section>
+
+  <!-- 8. TIME TO MARKET -->
+  <section class="slide">
+    <div class="kicker">07 · Time to Market</div>
+    <h2>Roadmap to launch</h2>
+    <table>
+      <tr><th>Milestone</th><th>Target</th><th>Exit criteria</th></tr>
+      <tr><td><b>M0 — MVP deployed ✅</b></td><td>Done</td><td>Working app: auth, payments, live class, admin</td></tr>
+      <tr><td><b>M1 — Pilot (1 city)</b></td><td>+6–8 weeks</td><td>Postgres, 3–5 teacher partners, 200–500 pilot students</td></tr>
+      <tr><td><b>M2 — Soft launch</b></td><td>+10–12 weeks</td><td>Play Store + web public, paid enrollments live, DLT-approved SMS</td></tr>
+      <tr><td><b>M3 — Scale</b></td><td>+16–20 weeks</td><td>Multi-city, recorded content, referral engine, 5K+ students</td></tr>
+    </table>
+    <p class="sub" style="margin-top:24px;">
+      <b>Fastest credible path to revenue: ~10–12 weeks</b> to paid public launch.
+      MVP head-start means competitors' 4–6 month build cycles compress to a pilot + polish phase.
+    </p>
+  </section>
+
+  <!-- 9. RISKS -->
+  <section class="slide">
+    <div class="kicker">08 · Risks & Mitigation</div>
+    <h2>What could go wrong — and the plan</h2>
+    <div class="grid cols2">
+      <div class="card"><h4>⚠️ Teacher supply</h4><p>Live classes need quality educators → recruit 5 pilot teachers, revenue-share model, record & reuse content</p></div>
+      <div class="card"><h4>⚠️ Jitsi at scale</h4><p>Public rooms don't scale to hundreds → migrate to self-hosted Jitsi or 100ms/Daily when classes exceed ~50 concurrent</p></div>
+      <div class="card"><h4>⚠️ DLT SMS delays</h4><p>OTP SMS needs DLT approval → Firebase Auth already bypasses this; MSG91 as backup once approved</p></div>
+      <div class="card"><h4>⚠️ Payment compliance</h4><p>Razorpay test→live needs KYC → start KYC now; it runs parallel to pilot</p></div>
+      <div class="card"><h4>⚠️ Single-dev dependency</h4><p>MVP built by one engineer → documentation + GitHub repo enable handover; hire #2 engineer in Phase 1</p></div>
+      <div class="card"><h4>⚠️ Content quality</h4><p>Syllabus must be accurate → teacher-reviewed curriculum, chapter-wise quizzes already structured for this</p></div>
+    </div>
+  </section>
+
+  <!-- 10. NEXT STEPS -->
+  <section class="slide dark">
+    <div class="kicker">09 · Next Steps</div>
+    <h2>The ask</h2>
+    <ul>
+      <li><b>Approve pilot budget</b> — 1 city, 3–5 teacher partners, ~₹1–2L pilot spend</li>
+      <li><b>Razorpay KYC</b> — initiate business verification for live payments</li>
+      <li><b>Hire/assign</b> — 1 backend + 1 frontend engineer for Phase 1 (6–8 weeks)</li>
+      <li><b>Content partners</b> — onboard first batch of Class 9–12 subject teachers</li>
+    </ul>
+    <p class="sub" style="color:#fed7aa; margin-top:34px;">
+      ViK Class MVP is built, deployed and demo-ready.
+      <b>Time to market: ~10–12 weeks to first paying students.</b>
+    </p>
+    <div class="footer-note">ViK Class · Executive Presentation · Use ← → arrow keys to navigate</div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button onclick="go(-1)">← Prev</button>
+  <span id="counter">1 / 10</span>
+  <button onclick="go(1)">Next →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = ((cur + 1) / slides.length * 100) + '%';
+  }
+  function go(d) { show(cur + d); }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.nav')) return;
+    go(e.clientX > window.innerWidth / 2 ? 1 : -1);
+  });
+  show(0);
+</script>
+</body>
+</html>
