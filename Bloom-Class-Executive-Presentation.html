@@ -116,6 +116,11 @@
       <span class="tag">Mobile + Web</span>
       <span class="tag">India-first</span>
     </div>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <div class="card" style="min-width:180px;"><h4>Arun</h4><p>Business Head</p></div>
+      <div class="card" style="min-width:180px;"><h4>Nirmal</h4><p>Funding Investor</p></div>
+      <div class="card" style="min-width:180px;"><h4>Chandrika</h4><p>Funding Investor</p></div>
+    </div>
     <div class="footer-note">Prepared for stakeholder review · December 2025</div>
   </section>
 
@@ -226,6 +231,38 @@
     </div>
   </section>
 
+  <!-- 6b. SCOPE OF WORK -->
+  <section class="slide">
+    <div class="kicker">05b · Scope of Work</div>
+    <h2>What we build — and what we don't</h2>
+    <div class="grid cols2">
+      <div class="card">
+        <h4 style="color:#c2410c;">✅ In Scope</h4>
+        <p>· OTP login (Firebase + MSG91)<br>· Course catalog & class-wise browsing (9–12)<br>· Course detail, enrollment & study tracker<br>· Razorpay payments & order verification<br>· Live classrooms (Jitsi video, chat, hand raise)<br>· In-class timed quiz game<br>· Admin panel — course/price CRUD<br>· Android/iOS app + responsive web<br>· Analytics dashboard (Phase 1+)</p>
+      </div>
+      <div class="card">
+        <h4 style="color:#6b7280;">🚫 Out of Scope (Phase 0–2)</h4>
+        <p>· Recorded video courses (Phase 3)<br>· Parent/teacher dedicated apps (Phase 3)<br>· AI doubt-solving / recommendations (Phase 3)<br>· Multi-language content beyond English<br>· Hardware devices / tablets / offline-first<br>· In-house content production studio</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:22px;">Scope guardrail: ship live-class MVP first, validate demand, then expand — avoids burning budget on unproven features.</p>
+  </section>
+
+  <!-- 6c. TOTAL BUDGET -->
+  <section class="slide">
+    <div class="kicker">05c · Total Budget</div>
+    <h2>Budget to paid public launch</h2>
+    <table>
+      <tr><th>Phase</th><th>Duration</th><th>Budget head</th><th>Est. Cost (INR)</th></tr>
+      <tr><td><b>Phase 0 — MVP</b> ✅</td><td>Done</td><td>Domain, tools, API infra, testing</td><td><b>~₹25,000</b> (spent)</td></tr>
+      <tr><td><b>Phase 1 — Pilot</b></td><td>6–8 weeks</td><td>2 engineers, infra, teacher onboarding, content ops</td><td><b>₹3–5 lakh</b></td></tr>
+      <tr><td><b>Phase 2 — Launch</b></td><td>4–6 weeks</td><td>App store release, Razorpay KYC, pilot marketing, QA</td><td><b>₹4–6 lakh</b></td></tr>
+      <tr><td><b>Phase 3 — Growth</b></td><td>Quarterly</td><td>Content library, referrals, recorded classes, scale infra</td><td><b>₹5–10 lakh / qtr</b></td></tr>
+      <tr><td colspan="3" style="font-weight:800; background:#ffedd5;"><b>Total to launch (Phases 0–2)</b></td><td style="font-weight:800; color:#c2410c;"><b>≈ ₹7.5–11 lakh (~$9–13K)</b></td></tr>
+    </table>
+    <p class="sub" style="margin-top:20px;">Assumes contracted engineers (~₹60–90K/mo each) + modest infra. Recurring run-rate post-launch: <b>₹30–60K/month</b> at 1–5K students.</p>
+  </section>
+
   <!-- 7. PRICING -->
   <section class="slide">
     <div class="kicker">06 · Pricing Strategy — Moderate</div>
@@ -253,20 +290,38 @@
     </p>
   </section>
 
+  <!-- 7b. SOFTWARE PRICING -->
+  <section class="slide">
+    <div class="kicker">06b · Software & Tooling Pricing</div>
+    <h2>What the software stack costs</h2>
+    <table>
+      <tr><th>Service</th><th>Plan / Usage</th><th>Cost</th></tr>
+      <tr><td>Firebase Auth (Blaze)</td><td>Phone OTP — ~₹1–2 per SMS, 10K free/mo</td><td>Pay-per-use (~₹2–5K/mo at pilot)</td></tr>
+      <tr><td>Razorpay</td><td>Payments — 2% per transaction</td><td>Variable (~₹10–20K/mo at ₹5L GMV)</td></tr>
+      <tr><td>Jitsi Meet</td><td>Public instance now → self-hosted VPS later</td><td>₹0 now → ~₹8–15K/mo self-hosted</td></tr>
+      <tr><td>Hosting / CDN</td><td>Cloudflare Pages + VPS/Fly.io API</td><td>~₹3–8K/mo</td></tr>
+      <tr><td>MSG91 SMS</td><td>OTP fallback (post-DLT)</td><td>~₹0.20–0.25/SMS</td></tr>
+      <tr><td>EAS Build / Expo</td><td>App builds & OTA updates</td><td>Free tier → $99/mo (Production) when needed</td></tr>
+      <tr><td>Domain + misc</td><td>odaclass-style domain, monitoring, email</td><td>~₹1–2K/mo</td></tr>
+    </table>
+    <p class="sub" style="margin-top:20px;">Deliberately chose <b>zero-licence / pay-per-use</b> services: total software spend stays under <b>₹15–25K/month</b> until ~5K paying students — software cost never blocks growth.</p>
+  </section>
+
   <!-- 8. TIME TO MARKET -->
   <section class="slide">
     <div class="kicker">07 · Time to Market</div>
     <h2>Roadmap to launch</h2>
     <table>
-      <tr><th>Milestone</th><th>Target</th><th>Exit criteria</th></tr>
-      <tr><td><b>M0 — MVP deployed ✅</b></td><td>Done</td><td>Working app: auth, payments, live class, admin</td></tr>
-      <tr><td><b>M1 — Pilot (1 city)</b></td><td>+6–8 weeks</td><td>Postgres, 3–5 teacher partners, 200–500 pilot students</td></tr>
-      <tr><td><b>M2 — Soft launch</b></td><td>+10–12 weeks</td><td>Play Store + web public, paid enrollments live, DLT-approved SMS</td></tr>
-      <tr><td><b>M3 — Scale</b></td><td>+16–20 weeks</td><td>Multi-city, recorded content, referral engine, 5K+ students</td></tr>
+      <tr><th>Phase</th><th>Timeline</th><th>What gets delivered</th><th>Exit criteria</th></tr>
+      <tr><td><b>Phase 0 — MVP ✅</b></td><td>Weeks 0–4 (done)</td><td>Auth, catalog, payments, live class, quiz, admin panel, web+mobile app</td><td>Working deployed product — <b>complete</b></td></tr>
+      <tr><td><b>Phase 1 — Pilot hardening</b></td><td>Weeks 5–12</td><td>Postgres migration, 3–5 teacher partners onboarded, real course content for Class 9–12, student analytics, bug-fix sprint</td><td>200–500 pilot students, ≥70% live-class attendance</td></tr>
+      <tr><td><b>Phase 2 — Soft launch</b></td><td>Weeks 13–18</td><td>Play Store + App Store release, Razorpay live (KYC), DLT-approved SMS, referral engine, support desk</td><td>First paid enrollments at scale, <5% payment failure rate</td></tr>
+      <tr><td><b>Phase 3 — Growth</b></td><td>Weeks 19+</td><td>Recorded classes library, parent app, doubt forum, AI recommendations, multi-city expansion</td><td>5K+ students, ₹10L+ monthly revenue run-rate</td></tr>
     </table>
     <p class="sub" style="margin-top:24px;">
-      <b>Fastest credible path to revenue: ~10–12 weeks</b> to paid public launch.
-      MVP head-start means competitors' 4–6 month build cycles compress to a pilot + polish phase.
+      <b>Fastest credible path to revenue: ~10–12 weeks</b> (end of Phase 1 → paid pilot → Phase 2 public launch).
+      MVP head-start compresses competitors' 4–6 month build cycles into a pilot + polish phase.
+      <b>Critical path:</b> teacher onboarding (Phase 1) and Razorpay KYC (start now — runs parallel, not on critical path).
     </p>
   </section>
 
